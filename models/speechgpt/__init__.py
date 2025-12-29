@@ -93,7 +93,7 @@ class SpeechGPT:
         processed_parts = []
         for part in raw_text.split("is input:"):
             if os.path.isfile(part.strip()) and os.path.splitext(part.strip())[-1] in [".wav", ".flac", ".mp4"]:
-                processed_parts.append(self.s2u(part.strip(), merged=True))
+                processed_parts.append(self.s2u(part.strip(), merged=False))
             else:
                 processed_parts.append(part)
         processed_text = "is input:".join(processed_parts)

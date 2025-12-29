@@ -286,7 +286,8 @@ class SpiritLMTokenizer:
         """
         units = self.encode_units(audio)
         # print("units",units)
-        return self.units2string(units)
+        # return self.units2string(units)
+        return units
 
     def __call__(self, audio):
         """

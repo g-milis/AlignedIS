@@ -159,7 +159,7 @@ class Speech2Unit(torch.nn.Module):
         return dup_cluster_list, duration_list
     
 
-    def __call__(self, path, merged=True):
+    def __call__(self, path, merged=False):
         waveform = self.feature_reader.read_audio(path).to(DEVICE)
         feat = self.feature_reader.get_feats(waveform)
         cluster_ids = self.apply_kmeans(feat).tolist()
@@ -174,7 +174,7 @@ class Speech2Unit(torch.nn.Module):
             return unmerged_units
         # return {"continuous":feat, "units":dup_cluster_list, "duration":duration_list, "unmerged_units":cluster_ids}
 
-    def from_wav(self, wav, merged=True):
+    def from_wav(self, wav, merged=False):
         waveform = torch.Tensor(wav).view(-1,1).to(DEVICE)#self.feature_reader.read_audio(path).to(DEVICE)
         feat = self.feature_reader.get_feats(waveform)
         # waveform = wav#self.feature_reader.get_feats(waveform)
